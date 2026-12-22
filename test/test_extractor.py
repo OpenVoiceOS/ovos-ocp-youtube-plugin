@@ -1,16 +1,4 @@
-import sys
 import unittest
-from unittest.mock import MagicMock
-
-# Mock the heavy / network deps before importing the plugin so the test is
-# deterministic and never touches the network, youtube, yt-dlp or pytube.
-sys.modules.setdefault("requests", MagicMock())
-sys.modules.setdefault("yt_dlp", MagicMock())
-
-_tutubo = MagicMock()
-sys.modules.setdefault("tutubo", _tutubo)
-sys.modules.setdefault("tutubo.models", MagicMock())
-sys.modules.setdefault("tutubo.pytube", MagicMock())
 
 from ovos_plugin_manager.templates.ocp import OCPStreamExtractor
 
