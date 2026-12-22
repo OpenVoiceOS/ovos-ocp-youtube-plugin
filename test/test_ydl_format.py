@@ -34,8 +34,6 @@ def extract(monkeypatch):
     return run
 
 
-@pytest.mark.xfail(strict=True, raises=yt_dlp.utils.ExtractorError,
-                   reason="ovos-ocp-youtube-plugin#35")
 @pytest.mark.parametrize("video", [True, False])
 def test_split_streams_give_the_best_audio(extract, video):
     meta = extract([AUDIO_LOW, AUDIO_HIGH, VIDEO_ONLY], video)
