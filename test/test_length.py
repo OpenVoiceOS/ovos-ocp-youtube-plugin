@@ -34,7 +34,6 @@ def ydl_extract(monkeypatch):
     return run
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-ocp-youtube-plugin#37")
 def test_invidious_length_is_in_milliseconds(monkeypatch):
     video = {"title": "Me at the zoo", "lengthSeconds": 19, "liveNow": False,
              "videoThumbnails": [{"url": "/vi/jNQXAC9IVRw/maxres.jpg"}]}
@@ -44,7 +43,6 @@ def test_invidious_length_is_in_milliseconds(monkeypatch):
     assert extractor.extract_stream(PAGE)["length"] == 19000
 
 
-@pytest.mark.xfail(strict=True, raises=KeyError, reason="ovos-ocp-youtube-plugin#37")
 @pytest.mark.parametrize("seconds, milliseconds", [(19, 19000), (19.5, 19500)])
 def test_yt_dlp_length_is_in_milliseconds(ydl_extract, seconds, milliseconds):
     assert ydl_extract(duration=seconds)["length"] == milliseconds
