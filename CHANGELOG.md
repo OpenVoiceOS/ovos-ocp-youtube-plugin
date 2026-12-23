@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.0.11a1](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/tree/0.0.11a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/compare/0.0.10a1...0.0.11a1)
+
+**Merged pull requests:**
+
+- fix: report the length in milliseconds [\#44](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/pull/44) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: play the best audio stream when YouTube lists no combined stream [\#43](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/pull/43) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.10a1](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/tree/0.0.10a1) (2026-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/compare/0.0.9a2...0.0.10a1)
+
+**Merged pull requests:**
+
+- fix\(deps\): allow ovos-plugin-manager 3 [\#34](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/pull/34) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.9a2](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/tree/0.0.9a2) (2026-09-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/compare/0.0.9a1...0.0.9a2)
