@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.0.11a1](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/tree/0.0.11a1) (2026-12-23)
+## [0.0.12a1](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/tree/0.0.12a1) (2026-12-23)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/compare/0.0.10a1...0.0.11a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/compare/0.0.10a1...0.0.12a1)
 
 **Merged pull requests:**
 
