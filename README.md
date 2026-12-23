@@ -1,77 +1,69 @@
 # OCP YouTube Plugin
 
-This plugin lets OVOS Common Play (OCP) play YouTube URLs. It extracts a
-playable stream from a YouTube link, channel, or live broadcast, so OCP can
-hand it to an audio or video player.
+<!-- agent-hint
+covers: what the plugin does, how to install it, and where the docs are
+source: ovos_ocp_youtube_plugin/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
+
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) plugin turns a YouTube
+address into a stream that a media player can open. It is an OCP (OVOS Common
+Play) stream extractor. ovos-audio and ovos-media use it before playback.
 
 ## Install
 
 ```bash
-pip install ovos-ocp-youtube-plugin
+uv pip install --prerelease=allow ovos-ocp-youtube-plugin
 ```
 
-The plugin registers itself as an OCP stream extractor through the
-`opm.ocp.extractor` entry point. OCP loads it automatically once it is
-installed. No extra setup is needed.
+Use a prerelease, because the stable release on PyPI requires
+`ovos-plugin-manager` below 3.0.0.
 
-## Usage
+`ovos-plugin-manager` finds the plugin through the `opm.ocp.extractor` entry
+point, with the name `ovos-ocp-youtube-plugin`. You do not add a line to
+`mycroft.conf`.
 
-OCP calls this plugin when it meets a URI that starts with one of these
-prefixes:
+## Addresses it takes
 
-- `youtube`: a YouTube video or playlist URL
-- `ydl`: any URL that yt-dlp can resolve
-- `youtube.channel.live`: a channel's current live stream
-- `pytube`: force the pytube backend
-- `invidious`: force an Invidious instance
-
-Configure the extractor under the `OCP` section of `mycroft.conf`:
-
-```json
-{
-  "OCP": {
-    "youtube": {
-      "youtube_backend": "youtube-dl",
-      "youtube_live_backend": "redirect",
-      "ydl_backend": "yt-dlp"
-    }
-  }
-}
+```text
+https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube//https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube.channel.live//https://www.youtube.com/@NASA/live
 ```
 
-- `youtube_backend` selects the extraction method: `youtube-dl`, `pytube`,
-  `invidious`, or `webview`.
-- `youtube_live_backend` selects how a channel live stream resolves:
-  `redirect`, `youtube-dl`, or `pytube`.
-- `ydl_backend` selects the youtube-dl fork used: `youtube-dl`,
-  `youtube-dlc`, `yt-dlp`, or `auto`.
+A media entry holds one of these addresses as its `uri`. The channel address
+after `youtube.channel.live//` must end with `/live`
+([#41](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/issues/41)).
+[Addresses and results](docs/addresses.md) lists each prefix.
 
-## Sound and picture
+A video request can give sound only. [Sound and picture](docs/sound-and-picture.md)
+explains why.
 
-If you ask for a video and get only sound, the plugin is not broken. On a default
-install, this is normal for most videos. Live streams show the picture.
+## Settings
 
-For most videos, YouTube gives the sound and the picture as separate streams, and
-OCP plays one stream. With the default `youtube-dl` backend, a video request gets
-the best stream that has both, or the best sound-only stream when no stream has
-both. An audio request gets the best sound-only stream.
+No key in `mycroft.conf` changes this plugin. `ovos-plugin-manager` creates
+the extractor with no settings
+([#40](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/issues/40)).
+Code that creates a backend class can pass settings to it. See
+[Settings and Python](docs/python.md).
 
-yt-dlp finds a stream with both only when it can solve the JavaScript challenge of
-YouTube. For this, it needs `yt-dlp-ejs` and a JavaScript runtime. The plugin does
-not install them
-([#39](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/issues/39)). With
-them, YouTube can refuse the stream for some seconds
-([#38](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/issues/38)).
+## Documentation
 
-Without them, yt-dlp writes warnings about a JavaScript runtime or
-`n challenge solving failed`. You can ignore these warnings: the sound still plays.
+| Page | What you get there |
+| :--- | :--- |
+| [Addresses and results](docs/addresses.md) | The address forms, the backend for each form, and the returned keys |
+| [Sound and picture](docs/sound-and-picture.md) | The format that the plugin picks, and the limits |
+| [Settings and Python](docs/python.md) | The backend classes and the settings that they read |
+| [OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/ocp-plugins/) | The stream extractor plugins of OpenVoiceOS |
 
 ## Related projects
 
-- [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager): loads and manages OCP stream extractor plugins.
-- [OpenVoiceOS/ovos-ocp-audio-plugin](https://github.com/OpenVoiceOS/ovos-ocp-audio-plugin): a sibling OCP stream extractor plugin.
-- [OpenVoiceOS/ovos-media](https://github.com/OpenVoiceOS/ovos-media): the media service that plays streams resolved by OCP extractors.
+- [ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager) loads the stream extractor plugins.
+- [ovos-audio](https://github.com/OpenVoiceOS/ovos-audio) asks the extractors for an audio stream.
+- [ovos-media](https://github.com/OpenVoiceOS/ovos-media) asks the extractors for an audio or a video stream.
 
 ## License
 
-Apache-2.0
+[Apache-2.0](LICENSE)
