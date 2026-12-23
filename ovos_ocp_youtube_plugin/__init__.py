@@ -204,6 +204,8 @@ class OCPYDLExtractor(OCPYoutubeExtractor):
             info["title"] = title
             info["artist"] = artist or info.get("artist")
             info["is_live"] = meta.get("is_live", False)
+            if meta.get("duration"):
+                info["length"] = int(meta["duration"] * 1000)
         return info
 
     # helpers
@@ -354,7 +356,7 @@ class OCPInvidiousExtractor(OCPYoutubeExtractor):
                     "uri": stream,
                     "title": data.get("title"),
                     "image": host + data['videoThumbnails'][0]["url"],
-                    "length": data['lengthSeconds']
+                    "length": data['lengthSeconds'] * 1000
                 }
 
         return {}
