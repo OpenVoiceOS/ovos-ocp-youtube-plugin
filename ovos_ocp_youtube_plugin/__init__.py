@@ -163,7 +163,10 @@ class OCPYDLExtractor(OCPYoutubeExtractor):
             "quiet": True,
             "hls_prefer_native": True,
             "verbose": False,
-            "format": "best"
+            # YouTube often lists only split audio and video streams. "best" alone
+            # needs one stream with both, and yt-dlp raises before
+            # _select_ydl_format can choose from the list.
+            "format": "best/bestaudio"
         }
         backend = self.settings.get("ydl_backend") or YdlBackend.AUTO
         if backend == YdlBackend.AUTO:

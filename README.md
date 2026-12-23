@@ -46,6 +46,26 @@ Configure the extractor under the `OCP` section of `mycroft.conf`:
 - `ydl_backend` selects the youtube-dl fork used: `youtube-dl`,
   `youtube-dlc`, `yt-dlp`, or `auto`.
 
+## Sound and picture
+
+If you ask for a video and get only sound, the plugin is not broken. On a default
+install, this is normal for most videos. Live streams show the picture.
+
+For most videos, YouTube gives the sound and the picture as separate streams, and
+OCP plays one stream. With the default `youtube-dl` backend, a video request gets
+the best stream that has both, or the best sound-only stream when no stream has
+both. An audio request gets the best sound-only stream.
+
+yt-dlp finds a stream with both only when it can solve the JavaScript challenge of
+YouTube. For this, it needs `yt-dlp-ejs` and a JavaScript runtime. The plugin does
+not install them
+([#39](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/issues/39)). With
+them, YouTube can refuse the stream for some seconds
+([#38](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/issues/38)).
+
+Without them, yt-dlp writes warnings about a JavaScript runtime or
+`n challenge solving failed`. You can ignore these warnings: the sound still plays.
+
 ## Related projects
 
 - [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager): loads and manages OCP stream extractor plugins.
