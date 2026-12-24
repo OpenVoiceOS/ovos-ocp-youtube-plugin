@@ -6,7 +6,16 @@ import requests
 from ovos_plugin_manager.templates.ocp import OCPStreamExtractor
 from ovos_utils.log import LOG
 from tutubo.models import Channel
-from tutubo.pytube import YouTube
+try:
+    # tutubo>=3.0.0 rewrote the internals around a new innertube-based API
+    # and dropped the `tutubo.pytube` submodule entirely. Import it lazily
+    # so simply having a newer tutubo installed does not break every
+    # extractor in this plugin (ydl, invidious, live-channel), only the
+    # explicitly opt-in "pytube" backend, which raises a clear error below
+    # if it is actually used without a compatible tutubo version.
+    from tutubo.pytube import YouTube
+except ImportError:
+    YouTube = None
 
 
 class YoutubeBackend(str, enum.Enum):
@@ -154,7 +163,10 @@ class OCPYDLExtractor(OCPYoutubeExtractor):
             "quiet": True,
             "hls_prefer_native": True,
             "verbose": False,
-            "format": "best"
+            # YouTube often lists only split audio and video streams. "best" alone
+            # needs one stream with both, and yt-dlp raises before
+            # _select_ydl_format can choose from the list.
+            "format": "best/bestaudio"
         }
         backend = self.settings.get("ydl_backend") or YdlBackend.AUTO
         if backend == YdlBackend.AUTO:
@@ -192,6 +204,8 @@ class OCPYDLExtractor(OCPYoutubeExtractor):
             info["title"] = title
             info["artist"] = artist or info.get("artist")
             info["is_live"] = meta.get("is_live", False)
+            if meta.get("duration"):
+                info["length"] = int(meta["duration"] * 1000)
         return info
 
     # helpers
@@ -342,7 +356,7 @@ class OCPInvidiousExtractor(OCPYoutubeExtractor):
                     "uri": stream,
                     "title": data.get("title"),
                     "image": host + data['videoThumbnails'][0]["url"],
-                    "length": data['lengthSeconds']
+                    "length": data['lengthSeconds'] * 1000
                 }
 
         return {}
@@ -386,6 +400,12 @@ class OCPPytubeExtractor(OCPYoutubeExtractor):
 
     @staticmethod
     def get_pytube_stream(url, audio_only=False, best=True):
+        if YouTube is None:
+            raise RuntimeError(
+                "the 'pytube' backend requires tutubo<3.0.0 "
+                "(tutubo.pytube was removed in tutubo>=3.0.0); "
+                "use the default 'youtube-dl' backend instead"
+            )
         yt = YouTube(url)
         s = None
         if audio_only:
