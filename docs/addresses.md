@@ -56,7 +56,10 @@ message.
 
 - yt-dlp: `image`, `url`, `duration` and `length` are present only when yt-dlp
   gives the value. `duration` is the value from yt-dlp, in seconds.
-- Invidious: a live video gets `playback` and no `length`.
+- Invidious: when code calls `OCPInvidiousExtractor` directly, a live video
+  gets `playback` and no `length`. The loader of `ovos-plugin-manager` also
+  gives the YouTube address of that video to yt-dlp. The yt-dlp keys then
+  replace the Invidious keys. When yt-dlp fails, the Invidious keys come back.
 
 The yt-dlp and pytube backends split a title that contains `:`, `|` or `-`.
 The text before the separator is the artist, and the rest is the title. They

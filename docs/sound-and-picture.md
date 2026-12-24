@@ -26,6 +26,9 @@ returns one stream.
 | Audio | The best format that has no picture |
 | Video | The best format with sound and picture, or the best sound-only format when none has both |
 
+The prefix `youtube.channel.live//` ignores the request type. An audio request
+gets the same stream as a video request.
+
 ## The other backends
 
 - pytube: an audio request gets the audio stream with the highest bit rate. A

@@ -114,6 +114,32 @@ assert "https://api.invidious.io/instances.json" in SOURCE
 compare("default host", ticked(keys["invidious_host"][2]),
         {host, "api.invidious.io"})
 
+# backend of each prefix that belongs to one backend class
+backends = {r[0].strip("`").removesuffix("//"): r[2]
+            for r in rows("docs/addresses.md", "Address forms")}
+for label, cls in (("yt-dlp", "OCPYDLExtractor"), ("pytube", "OCPPytubeExtractor"),
+                   ("Invidious", "OCPInvidiousExtractor")):
+    for node in ast.walk(method(cls, "supported_seis")):
+        if isinstance(node, ast.Return):
+            for sei in node.value.elts:
+                compare(f"backend of {sei.value}//", {backends[sei.value]}, {label})
+
+# an unset key is stored as None, so the fallback branch decides the default
+unset = "self.settings[k] = self.ocp_settings.get(k)" in SOURCE
+compare("default of proxy_invidious", ticked(keys["proxy_invidious"][2]),
+        {"false" if unset else "true"})
+live = ast.unparse(method("OCPYoutubeChannelLiveExtractor", "extract_stream"))
+redirect = live.rstrip().endswith("self.get_youtube_live_from_redirect(uri)")
+compare("default of youtube_live_backend", ticked(keys["youtube_live_backend"][2]),
+        {"redirect" if redirect else "pytube"})
+select = ast.unparse(method("OCPYoutubeExtractor", "extract_stream"))
+assert select.rstrip().endswith("return self.ydl.extract_stream(uri, video)")
+compare("default of youtube_backend", {keys["youtube_backend"][2]},
+        {"The yt-dlp backend"})
+# these two prefixes end at the default backend
+for sei in ("youtube", "youtube.channel.live"):
+    compare(f"backend of {sei}//", {backends[sei]}, {"yt-dlp"})
+
 # entry point
 project = tomllib.loads(page("pyproject.toml"))["project"]
 names = set(project["entry-points"]["opm.ocp.extractor"])
