@@ -13,7 +13,7 @@ a stream that a media player can open.
 | `pyproject.toml` | Dependencies and the `opm.ocp.extractor` entry point |
 | `test/` | pytest suite |
 | `docs/` | User documentation. `docs/check_examples.py` compares the tables of prefixes, keys, classes and settings with the code |
-| `.github/workflows/` | Calls to the shared workflows of `OpenVoiceOS/gh-automations` |
+| `.github/workflows/` | Calls to the shared workflows of `OpenVoiceOS/gh-automations`. `conventional-label.yml` runs the action `bcoe/conventional-release-labels` |
 
 ## Test and lint
 

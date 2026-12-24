@@ -69,7 +69,8 @@ separator, the artist is the uploader or the author of the video.
 ## Playlists
 
 For a playlist address, the stream is the first entry of the playlist. The
-title, the artist and the image come from the data of the playlist.
+title and the artist come from the data of the playlist. The result for a
+YouTube playlist has no `image`.
 
 ## Channel live streams
 

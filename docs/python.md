@@ -53,10 +53,10 @@ To set a key of a backend, create the class of that backend.
 | `proxy_invidious` | `true`, `false` | `false` |
 
 - `youtube_backend`: the value `youtube-dl` selects the yt-dlp backend.
-  `ydl_backend` then selects the library.
-- `ydl_backend`: `auto` imports `yt_dlp`, and `youtube_dl` when that import
-  fails. The plugin does not install `youtube-dl` or `youtube-dlc`. Another
-  value raises a `ValueError`.
+- `ydl_backend`: this key selects the library, and only on `OCPYDLExtractor`.
+  It has no effect on `OCPYoutubeExtractor`. `auto` imports `yt_dlp`, and
+  `youtube_dl` when that import fails. The plugin does not install `youtube-dl`
+  or `youtube-dlc`. Another value raises a `ValueError`.
 - `youtube_backend`: on `OCPYoutubeExtractor`, `invidious` and `webview` both
   select the Invidious backend.
 - `youtube_backend`: on `OCPInvidiousExtractor`, `webview` returns the watch
