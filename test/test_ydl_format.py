@@ -49,3 +49,19 @@ def test_video_request_prefers_the_stream_with_sound_and_picture(extract):
 def test_audio_request_skips_the_stream_with_a_picture(extract):
     meta = extract([AUDIO_LOW, AUDIO_HIGH, VIDEO_ONLY, MUXED], video=False)
     assert meta["uri"] == AUDIO_HIGH["url"]
+
+
+def test_audio_request_falls_back_to_sound_and_picture(extract):
+    meta = extract([MUXED, VIDEO_ONLY], video=False)
+    assert meta["uri"] == MUXED["url"]
+
+
+def test_extension_preference_cannot_select_a_silent_stream():
+    meta = {"formats": [MUXED, dict(VIDEO_ONLY, ext="webm")]}
+    uri = OCPYDLExtractor._select_ydl_format(meta, audio_only=True, preferred_ext="webm")
+    assert uri == MUXED["url"]
+
+
+def test_no_stream_has_audio():
+    with pytest.raises(ValueError, match="audio"):
+        OCPYDLExtractor._select_ydl_format({"formats": [VIDEO_ONLY]}, audio_only=True)

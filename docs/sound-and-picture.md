@@ -23,7 +23,7 @@ returns one stream.
 
 | Request | The plugin returns |
 | :--- | :--- |
-| Audio | The best format that has no picture |
+| Audio | The best sound-only format, or the best format with sound and picture when none has sound alone |
 | Video | The best format with sound and picture, or the best sound-only format when none has both |
 
 The prefix `youtube.channel.live//` ignores the request type. An audio request
@@ -39,9 +39,6 @@ gets the same stream as a video request.
 
 ## Limits
 
-- An audio request raises an `IndexError` when a site lists no sound-only
-  format
-  ([#42](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/issues/42)).
 - The plugin installs `yt-dlp`. It does not install `yt-dlp-ejs` or a
   JavaScript runtime.
   [#39](https://github.com/OpenVoiceOS/ovos-ocp-youtube-plugin/issues/39)
