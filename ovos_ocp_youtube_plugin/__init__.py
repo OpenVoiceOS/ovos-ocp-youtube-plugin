@@ -217,17 +217,15 @@ class OCPYDLExtractor(OCPYoutubeExtractor):
                 return meta["url"]
             raise ValueError
 
-        fmts = meta["formats"]
+        fmts = [f for f in meta["formats"] if f.get("acodec") != "none"]
+        if not fmts:
+            raise ValueError("No format with audio")
         if audio_only:
-            # skip any stream that contains video
-            fmts = [f for f in fmts if f.get('vcodec', "") == "none"]
-        else:
-            # skip video only streams (no audio / progressive streams only)
-            fmts = [f for f in fmts if f.get('acodec', "") != "none"]
+            # Prefer sound alone, but keep streams with a picture as a fallback.
+            fmts = [f for f in fmts if f.get("vcodec") == "none"] or fmts
 
         if preferred_ext:
-            fmts = [f for f in meta["formats"]
-                    if f.get('ext', "") == preferred_ext] or fmts
+            fmts = [f for f in fmts if f.get("ext") == preferred_ext] or fmts
 
         # last is best (higher res)
         if best:
